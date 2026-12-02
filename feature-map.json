@@ -1,0 +1,16 @@
+{
+  "repo": "byox-shell",
+  "purpose": "Build-Your-Own-Shell: Lexer with quotes/interpolation, pipeline AST parser, built-in evaluator, virtual FS adapter, CLI & Web Terminal",
+  "verificationCommand": "node scripts/run-guardrails.ts && node --test tests/*.test.ts",
+  "uiRoutes": [
+    { "path": "/", "description": "Web Terminal Playground", "selectors": ["#shell-output", "#cmd-input", "#exec-btn"] },
+    { "path": "/api/exec", "description": "POST command execution endpoint", "selectors": [] },
+    { "path": "/api/history", "description": "Command history JSON endpoint", "selectors": [] },
+    { "path": "/api/env", "description": "Environment variables JSON endpoint", "selectors": [] }
+  ],
+  "features": [
+    { "id": "shell-lexer", "name": "Shell Tokenizer & Quote/Var Expansion", "module": "src/core/lexer.ts", "entrypoint": "tokenizeShell", "tests": "tests/core.test.ts" },
+    { "id": "shell-parser", "name": "Pipeline & Redirection AST Parser", "module": "src/core/parser.ts", "entrypoint": "parseShellCommand", "tests": "tests/core.test.ts" },
+    { "id": "shell-evaluator", "name": "Built-in Pipeline & Redirection Evaluator", "module": "src/core/evaluator.ts", "entrypoint": "executeShellLine", "tests": "tests/core.test.ts" }
+  ]
+}
